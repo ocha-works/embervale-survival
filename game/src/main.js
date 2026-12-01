@@ -443,9 +443,9 @@ function stageDemo(mode) {
 
 if (DEMO) stageDemo(DEMO);
 
-// For play-testing and screenshots: the live game state, read-only by
-// convention. Screenshots are taken from this same running page.
-window.__embervale = state;
+// For play-testing and screenshots: the live game state. A getter, so it
+// always points at the current run even after a restart replaces it.
+Object.defineProperty(window, '__embervale', { get: () => state });
 window.__embervaleReady = true;
 
 requestAnimationFrame(frame);
